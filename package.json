@@ -1,0 +1,70 @@
+{
+  "name": "while-you-were-away",
+  "displayName": "While You Were Away",
+  "description": "Summarizes what changed in your GitHub repo while you were away — per engineer, powered by Claude.",
+  "version": "0.0.1",
+  "publisher": "varunvekaria",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "whileYouWereAway.show",
+        "title": "While You Were Away: Show Summary"
+      },
+      {
+        "command": "whileYouWereAway.resetLastViewed",
+        "title": "While You Were Away: Reset Last Viewed"
+      },
+      {
+        "command": "whileYouWereAway.setGithubToken",
+        "title": "While You Were Away: Set GitHub Token"
+      },
+      {
+        "command": "whileYouWereAway.setOpenAIKey",
+        "title": "While You Were Away: Set OpenAI API Key"
+      }
+    ],
+    "configuration": {
+      "title": "While You Were Away",
+      "properties": {
+        "whileYouWereAway.maxCommits": {
+          "type": "number",
+          "default": 30,
+          "description": "Maximum number of commits to fetch details for and summarize per refresh."
+        },
+        "whileYouWereAway.defaultLookbackHours": {
+          "type": "number",
+          "default": 24,
+          "description": "How far back to look on the very first run (before a 'last viewed' timestamp exists)."
+        },
+        "whileYouWereAway.openaiModel": {
+          "type": "string",
+          "default": "gpt-4o-mini",
+          "description": "OpenAI model used to generate the summaries."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "openai": "^4.0.0"
+  }
+}
